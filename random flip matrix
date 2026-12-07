@@ -1,0 +1,21 @@
+
+import random
+
+class Solution(object):
+
+    def __init__(self, m, n):
+        self.m = m
+        self.n = n
+        self.total = m * n
+        self.used = set()
+
+    def flip(self):
+        while True:
+            x = random.randint(0, self.total - 1)
+
+            if x not in self.used:
+                self.used.add(x)
+                return [x // self.n, x % self.n]
+
+    def reset(self):
+        self.used.clear()
