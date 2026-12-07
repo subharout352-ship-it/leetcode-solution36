@@ -1,0 +1,24 @@
+
+class Solution(object):
+    def findRotateSteps(self, ring, key):
+        n = len(ring)
+        dp = {0: 0}
+
+        for ch in key:
+            new_dp = {}
+
+            for i in range(n):
+                if ring[i] == ch:
+                    best = float('inf')
+
+                    for pos in dp:
+                        diff = abs(i - pos)
+                        steps = min(diff, n - diff)
+
+                        best = min(best, dp[pos] + steps + 1)
+
+                    new_dp[i] = best
+
+            dp = new_dp
+
+        return min(dp.values())
